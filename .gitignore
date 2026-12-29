@@ -1,0 +1,12 @@
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+.env
+.env.*
+*.vdi
+*.vbox
+*.vbox-prev
+archives.json
+alerts.json

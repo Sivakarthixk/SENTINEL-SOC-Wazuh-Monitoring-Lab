@@ -1,0 +1,67 @@
+<group name="local,windows,powershell,">
+
+<rule id="100100" level="10">
+  <if_sid>67027</if_sid>
+  <field name="win.eventdata.commandLine" type="pcre2">(?i)-(?:encodedcommand|enc)\s+</field>
+  <description>SENTINEL SOC: PowerShell launched with an encoded command.</description>
+  <mitre>
+    <id>T1059.001</id>
+    <id>T1027</id>
+  </mitre>
+  <group>windows,powershell,suspicious_activity,</group>
+</rule>
+</group><!-- Local rules -->
+<group name="local,windows,scheduled_task,">
+
+  <rule id="100101" level="7">
+    <if_sid>60228</if_sid>
+    <field name="win.eventdata.taskName" type="pcre2">(?i)SENTINEL_SOC_Lab6_Test</field>
+    <description>SENTINEL SOC: Scheduled task creation detected - $(win.eventdata.taskName)</description>
+    <mitre>
+      <id>T1053.005</id>
+    </mitre>
+    <group>windows,scheduled_task,persistence,</group>
+  </rule>
+
+</group>
+
+<group name="local,windows,scheduled_task_update,">
+
+  <rule id="100102" level="7">
+    <if_sid>60103</if_sid>
+    <field name="win.system.eventID">^4702$</field>
+    <field name="win.eventdata.taskName" type="pcre2">(?i)SENTINEL_SOC_Lab6_Test</field>
+    <description>SENTINEL SOC: Scheduled task update detected - $(win.eventdata.taskName)</description>
+    <mitre>
+      <id>T1053.005</id>
+    </mitre>
+    <group>windows,scheduled_task,persistence,</group>
+  </rule>
+
+</group>
+<!-- Modify it at your will. -->
+<!-- Copyright (C) 2015, Wazuh Inc. -->
+
+<!-- Example -->
+<group name="local,syslog,sshd,">
+
+  <!--
+  Dec 10 01:02:02 host sshd[1234]: Failed none for root from 1.1.1.1 port 1066 ssh2
+  -->
+  
+</group>
+
+<group name="local,windows,service_creation,">
+
+  <rule id="100103" level="8">
+    <if_sid>60103</if_sid>
+    <field name="win.system.eventID">^4697$</field>
+    <field name="win.eventdata.serviceName">.+</field>
+    <description>SENTINEL SOC: Windows service installation detected - $(win.eventdata.serviceName)</description>
+    <mitre>
+      <id>T1543.003</id>
+    </mitre>
+    <group>windows,service_creation,persistence,</group>
+  </rule>
+
+</group>
