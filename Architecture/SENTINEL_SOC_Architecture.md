@@ -1,4 +1,4 @@
-﻿# SENTINEL SOC Architecture
+# SENTINEL SOC Architecture
 
 ## Environment
 - Ubuntu 24.04.5 LTS
